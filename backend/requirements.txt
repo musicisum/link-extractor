@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+playwright
+beautifulsoup4
+pydantic
+requests
+python-multipart
+adblockparser # Optional, for blocking ads/trackers if needed
+validators
+aiocache

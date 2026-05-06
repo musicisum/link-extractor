@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --orange-primary: #ff5c00;
+  --orange-secondary: #ff8a00;
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-orange-primary: var(--orange-primary);
+  --color-orange-secondary: var(--orange-secondary);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Atmospheric Glows */
+.glow-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 50% -20%, rgba(255, 92, 0, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(255, 92, 0, 0.05) 0%, transparent 40%);
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.03] backdrop-blur-2xl border border-white/[0.08] rounded-[2rem] shadow-2xl;
+  }
+  
+  .btn-orange {
+    @apply bg-gradient-to-r from-[#ff5c00] to-[#ff8a00] text-white font-bold px-8 py-4 rounded-full transition-all active:scale-95 shadow-[0_0_20px_rgba(255,92,0,0.3)] hover:shadow-[0_0_30px_rgba(255,92,0,0.5)] flex items-center justify-center gap-2;
+  }
+  
+  .input-orange {
+    @apply bg-white/[0.02] border border-white/[0.1] rounded-2xl px-6 py-4 focus:outline-none focus:border-[#ff5c00]/50 focus:ring-4 focus:ring-[#ff5c00]/10 transition-all text-lg;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #ff5c00; }
